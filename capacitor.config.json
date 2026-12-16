@@ -1,0 +1,7 @@
+{
+  "appId": "de.wgplan.app",
+  "appName": "WG Plan",
+  "webDir": "www",
+  "backgroundColor": "#000000",
+  "android": { "adjustMarginsForEdgeToEdge": "force" }
+}
