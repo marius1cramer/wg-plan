@@ -1,0 +1,46 @@
+name: iPhone-App (IPA zum Direktinstallieren)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ios
+  cancel-in-progress: true
+
+jobs:
+  ipa:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build
+      - run: npx cap sync ios
+      - name: Unsignierte App bauen
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+      - name: IPA packen
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/App.app Payload/
+          zip -qr WG-Plan.ipa Payload
+          ls -la WG-Plan.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WG-Plan-ipa
+          path: WG-Plan.ipa
+      - name: Als Release "iphone" veröffentlichen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete iphone --yes --cleanup-tag || true
+          gh release create iphone WG-Plan.ipa --title "iPhone-App" --notes "Unsignierte IPA zum Installieren mit Sideloadly oder AltStore." --latest=false
