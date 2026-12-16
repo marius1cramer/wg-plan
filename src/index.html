@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1318">
+<script>try{var t=localStorage.getItem("wg-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<title>WG Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#000000);--soft:light-dark(#eef7fc,#15191e);--ink:light-dark(#10223a,#f2f5f8);--mute:light-dark(#53657c,#9aa6b2);--sky:#4fb3e8;--band:light-dark(#4fb3e8,#0f1318);--acc:#ff7a1a;--ok:light-dark(#0f8a5f,#4fd39b);--line:light-dark(#d6e6f2,#2a3139)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.1;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header{background:var(--band);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 16px 0}
+.wrap{max-width:720px;margin:0 auto}
+header h1{font-size:34px;color:#fff}
+header p{margin:4px 0 14px;opacity:.92;font-size:15px}
+nav{display:flex;gap:6px}
+nav a{flex:1;text-align:center;padding:12px 4px;font-size:15px;border-radius:12px 12px 0 0;color:#fff;text-decoration:none;font-weight:600;min-height:44px}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
+main{padding:16px 16px calc(60px + env(safe-area-inset-bottom))}
+section[hidden]{display:none}
+.wk{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.wk h2{flex:1;text-align:center;font-size:22px}
+.wk small{display:block;font:500 14px Inter,sans-serif;color:var(--mute);margin-top:4px}
+.ib{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--soft);font-size:20px}
+.me{display:flex;align-items:center;gap:8px;margin:0 0 14px;flex-wrap:wrap}
+.me label{color:var(--mute);font-size:15px}
+select,input[type=text]{min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:8px 12px;font-size:16px}
+.tasks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.task{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--soft);border:2px solid transparent}
+.task.mine{border-color:var(--acc)}
+.task .ic{width:40px;height:40px;flex:none}
+.task .tx{flex:1}
+.task b{display:block;font:600 18px Outfit,sans-serif}
+.task span{color:var(--mute);font-size:15px}
+.task.mine span{color:var(--ink)}
+.task.done b{text-decoration:line-through;opacity:.6}
+.chk{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--bg);flex:none;display:grid;place-items:center;font-size:22px;color:#fff}
+.done .chk{background:var(--ok);border-color:var(--ok)}
+.free{margin-top:12px;color:var(--mute);font-size:15px}
+.free strong{color:var(--ink)}
+.add{display:flex;gap:8px;margin-bottom:14px}
+.add input{flex:1}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:0;background:var(--acc);color:#fff;font-weight:600}
+.btn.sec{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.items{list-style:none;margin:0;padding:0}
+.item{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.item .chk{width:40px;height:40px;font-size:18px}
+.item .tx{flex:1;overflow-wrap:anywhere}
+.item small{display:block;color:var(--mute);font-size:13px}
+.item.done .tx{text-decoration:line-through;opacity:.55}
+.item .del{width:40px;height:40px;border:0;background:none;color:var(--mute);font-size:20px}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:14px;flex-wrap:wrap}
+.muted{color:var(--mute);font-size:14px}
+.ppl{display:grid;gap:8px;margin:12px 0}
+.p{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{border:0;background:var(--bg);padding:0 10px;min-height:44px;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--sky);color:#fff;font-weight:600}
+.status{position:sticky;top:0;z-index:2;background:var(--acc);color:#fff;padding:8px 16px;font-size:14px;text-align:center}
+.status[hidden]{display:none}
+.rate{background:var(--soft);border-radius:16px;padding:16px;margin-bottom:8px}
+.rate b{font:600 20px Outfit,sans-serif}
+.stars{display:flex;gap:4px;margin-top:10px}
+.stars button{width:48px;height:48px;border:0;background:none;font-size:34px;line-height:1;color:var(--line);padding:0}
+.stars button.on{color:var(--acc)}
+.rk{list-style:none;margin:8px 0 0;padding:0}
+.rk li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.rk .pl{width:28px;font:700 18px Outfit,sans-serif;color:var(--mute)}
+.rk li:first-child .pl{color:var(--acc)}
+.rk .nm{flex:1}
+.rk .nm small{display:block;color:var(--mute);font-size:13px}
+.rk .sv{font:600 17px Outfit,sans-serif;white-space:nowrap}
+.rk .sv i{font-style:normal;color:var(--acc)}
+#who{position:fixed;inset:0;z-index:5;background:var(--bg);overflow:auto;padding:calc(40px + env(safe-area-inset-top)) 20px 40px}
+#who[hidden]{display:none}
+.whob{max-width:480px;margin:0 auto}
+.whob h2{font-size:34px}
+#whol{display:grid;gap:10px;margin-top:20px}
+#whol button{min-height:56px;border-radius:14px;border:1px solid var(--line);background:var(--soft);font:600 19px Outfit,sans-serif;text-align:start;padding:0 18px}
+h3{font-size:20px;margin:22px 0 4px}
+.empty{color:var(--mute);padding:18px 0}
+@media(prefers-reduced-motion:no-preference){.chk{transition:background .15s}}
+</style>
+</head>
+<body>
+<div class="status" id="status" hidden></div>
+<div id="who" hidden><div class="whob"><h2>Wer bist du?</h2><p class="muted">Einmal auswählen, ändern geht später im Tab WG.</p><div id="whol"></div></div></div>
+<header><div class="wrap">
+<h1>WG Plan</h1>
+<p>Putzplan und Einkaufsliste für alle</p>
+<nav>
+<a href="#putzplan" data-v="putzplan">Putzplan</a>
+<a href="#einkauf" data-v="einkauf">Einkauf</a>
+<a href="#ranking" data-v="ranking">Ranking</a>
+<a href="#wg" data-v="wg">WG</a>
+</nav>
+</div></header>
+<main class="wrap">
+<section id="v-putzplan">
+<div class="wk">
+<button class="ib" id="prev" aria-label="Vorige Woche">‹</button>
+<h2 id="wtitle">Diese Woche<small id="wdates"></small></h2>
+<button class="ib" id="next" aria-label="Nächste Woche">›</button>
+</div>
+<ul class="tasks" id="tasks"></ul>
+<p class="free" id="free"></p>
+</section>
+
+<section id="v-einkauf" hidden>
+<form class="add" id="addf">
+<input type="text" id="addi" placeholder="Was fehlt? z. B. Klopapier" aria-label="Artikel" maxlength="120" autocomplete="off">
+<button class="btn" type="submit">Dazu</button>
+</form>
+<ul class="items" id="items"></ul>
+<div class="row"><span class="muted" id="icount"></span><button class="btn sec" id="clear" type="button">Gekauftes entfernen</button></div>
+</section>
+
+<section id="v-ranking" hidden>
+<h3 style="margin-top:4px">Bewerten</h3>
+<div id="rate"></div>
+<h3 id="lwh">Letzte Woche</h3>
+<ul class="rk" id="lw"></ul>
+<h3>Gesamt</h3>
+<ul class="rk" id="all"></ul>
+</section>
+
+<section id="v-wg" hidden>
+<h3 style="margin-top:4px">Ich bin</h3>
+<div class="me"><select id="mesel" aria-label="Ich bin"></select></div>
+<h3>Darstellung</h3>
+<div class="seg" role="group" aria-label="Darstellung" id="theme" style="width:max-content"><button type="button" data-th="dark">Dunkel</button><button type="button" data-th="light">Hell</button></div>
+<h3>Mitbewohner</h3>
+<div class="ppl" id="ppl"></div>
+<p class="muted" id="cnt"></p>
+<div class="row"><span class="muted" id="savemsg"></span><button class="btn" id="save" type="button">Speichern</button></div>
+</section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
